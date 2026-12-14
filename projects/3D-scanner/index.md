@@ -2,8 +2,6 @@
 
 # Building a DIY Arduino-Based 3D Scanner
 
-Hi
-
 I am so glad I could do this project over a span of many days. I have learnt a lot everyday, and I have many great resources around me to make this task very fruitful and joyful.
 
 ---
