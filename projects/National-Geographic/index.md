@@ -22,14 +22,17 @@ The below are some images and videos from the official Nat Geo website that show
 ![](../../images/82.png)
 ![](../../images/83.png)
 
-
 <video style="width:100%; max-width:700px;" controls>
   <source src="../../videos/8A.mp4" type="video/mp4">
 </video>
 
+## What I was Inspired and How I Felt
+
+I've always loved aerospace. I found this reading quick and really easy to read. I've always had a feeling that if you really like the content, time flies and you finish the reading without feeling bored. This was exactly what I felt reading this passage. It was great to read about different new developments across the globe, knowing that we are on our way to space improvement and that small private companies are also contributing together into a larger project. A few years back, it might have been just SpaceX as one of the few aerospace private companies; now, however, numerous small companies are arising and contributing to the scientific field. That is great to see, and I hope that scientific inventions can eventually be tangible and accessible for all!
+
+I am inspired now! I really want to create something that can help out a population of any scale, even if it is only for my family and I. I am ready for the second semester's project!
 
 
-## What I was Inspired and How It Hit Me
 
 
 
