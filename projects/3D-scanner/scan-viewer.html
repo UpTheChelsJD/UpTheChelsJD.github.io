@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sharp Scan Viewer — Arduino 3D Scanner</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--card:#151d30;--card2:#1c263b;--border:#2b3853;--text:#eaf0ff;--muted:#9baecc;--aqua:#73d7d0;--blue:#83aefa;--warning:#f3c477;--good:#74d8a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 72% 50% at 65% -22%,#253358 0%,#0b1020 80%);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text)}
+header{padding:24px clamp(18px,4vw,44px) 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}h1{margin:0;font-size:24px;letter-spacing:-.7px}header p{margin:3px 0 0;color:var(--muted)}.pill{display:inline-flex;gap:7px;align-items:center;border:1px solid #435478;color:#c5d5f9;border-radius:100px;padding:6px 12px;font-size:12px}.dot{width:8px;height:8px;background:#7d90b0;border-radius:100%}.pill.connected .dot{background:#61d7a3}.pill.demo .dot{background:#efc66e}
+.layout{padding:24px clamp(18px,4vw,44px) 36px;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(310px,1fr);gap:20px;max-width:1650px;margin:auto}.panel{border-radius:16px;border:1px solid var(--border);background:rgba(21,29,48,.88);overflow:hidden;min-width:0}.visual-top{padding:16px 19px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.visual-top h2,.side h2{margin:0;font-size:15px;letter-spacing:.1px}.small{font-size:12px;color:var(--muted)}.visual-wrap{position:relative;background:linear-gradient(180deg,#0c172b,#0c1423);height:min(63vh,640px);min-height:370px;touch-action:none;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.overlay{position:absolute;left:16px;top:15px;pointer-events:none;border:1px solid #3a4a62;background:#101d2fca;border-radius:8px;padding:8px 11px;max-width:280px;font-size:12px;color:#cfdef1}.corner{position:absolute;right:16px;bottom:14px;font-size:11px;color:#8091aa;pointer-events:none}.visual-footer{padding:15px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:15px 18px;border-top:1px solid var(--border)}.stat{padding:10px;border-radius:10px;background:var(--card2)}.stat strong{font-size:18px;display:block;font-variant-numeric:tabular-nums}.stat span{font-size:11px;color:var(--muted)}.side{display:flex;flex-direction:column;gap:17px}.section{padding:18px}.section+.section{border-top:1px solid var(--border)}.section h2{margin-bottom:8px}.section p{color:var(--muted);font-size:12px;margin:0 0 12px}.buttons{display:flex;flex-wrap:wrap;gap:9px}.buttons button{flex:1 1 auto}button,.file-label{cursor:pointer;padding:10px 12px;border:1px solid #4b6289;border-radius:9px;background:#253553;color:#edf5ff;font-weight:600;font-family:inherit;font-size:12px;white-space:nowrap;transition:.15s}button:hover:not(:disabled),.file-label:hover{background:#34486d}button:disabled{cursor:not-allowed;opacity:.45}.primary{background:#78b7f1;border-color:#78b7f1;color:#0a1829}.primary:hover:not(:disabled){background:#a4d1f9}.danger{background:#533039;border-color:#925364;color:#ffcad2}.file-label{display:inline-flex;align-items:center;justify-content:center}input[type=file]{display:none}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field label{display:block;color:#d2def2;font-size:12px;margin-bottom:5px}.field input{background:#0d182a;border:1px solid #3e506c;border-radius:9px;padding:10px;color:white;width:100%;font:inherit}.field input:focus,textarea:focus{outline:2px solid #87b5f3;outline-offset:1px}.hint{font-size:11px;color:#8ba2c2;margin-top:6px}.check-row{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0}.check-row label{display:flex;gap:6px;align-items:center;color:#d4e0f0;font-size:12px}input[type=checkbox]{accent-color:#80bff2}.range-row{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:12px}.range-row input{flex:1;accent-color:#86c5f3}.notice{border:1px solid #786548;border-radius:10px;background:#38302066;color:#f0d6a6;padding:10px 12px;font-size:12px;margin-top:12px}.notice[hidden]{display:none}.notice.good{border-color:#386c59;background:#143126a8;color:#9fe8be}textarea{width:100%;min-height:92px;resize:vertical;background:#0d182a;border:1px solid #3e506c;border-radius:9px;padding:9px;color:#cbdcf3;font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace}.sample{color:#98aac8;font-size:11px;overflow-wrap:anywhere}.log{background:#0a1524;border:1px solid #2a3b55;border-radius:9px;padding:10px;max-height:110px;overflow:auto;min-height:57px;font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#adc4e8;white-space:pre-wrap}.footnote{font-size:12px;color:#aabbd8;margin:0 2px}a{color:#a6cefd}kbd{background:#273955;border:1px solid #415572;border-radius:4px;padding:1px 5px} @media(max-width:950px){.layout{grid-template-columns:1fr}.visual-wrap{height:52vh;min-height:320px}}@media(max-width:500px){.stats{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}h1{font-size:20px}}
+
+.preview .side,.preview header,.preview .visual-footer,.preview .footnote,.preview .stats,.preview .corner{display:none}
+.preview .layout{display:block;padding:0}
+.preview .panel{border:0}
+.preview .visual-top{height:72px;padding:12px 16px;flex-wrap:nowrap}
+.preview .visual-wrap{height:calc(100vh - 72px);min-height:0}
+.preview .overlay{top:auto;bottom:12px;padding:0;background:none;border:none;font-size:11px}
+.preview #viewLabel{color:#f3c477;font-size:11px}
+@media(max-width:400px){.preview .visual-top{padding:10px}.preview #resetView{font-size:11px;padding:7px}.preview h2{font-size:14px}.preview #viewLabel{font-size:10px}.overlay{font-size:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Sharp Scan Viewer</h1><p>Arduino Uno + CNC Shield V3 · Sharp GP2Y0A21YK0F</p></div>
+  <div class="pill" id="connectionBadge"><span class="dot"></span><span id="connectionText">Not connected</span></div>
+</header>
+<main class="layout">
+  <div>
+    <section class="panel">
+      <div class="visual-top"><div><h2>3D point cloud</h2><div class="small" id="viewLabel">Measurements converted to XYZ coordinates</div></div><button id="resetView">Reset camera</button></div>
+      <div class="visual-wrap" id="canvasWrap"><canvas id="plot" aria-label="Rotatable 3D point cloud viewer"></canvas><div class="overlay" id="overlay">Drag to rotate · Scroll to zoom<br>Load CSV or connect your Arduino</div><div class="corner">X / Y: object surface · Z: sensor height</div></div>
+      <div class="visual-footer">
+        <button id="demo">Show demo scan</button><button id="clear">Clear points</button><button id="saveImage">Save PNG</button><button id="exportCsv">Export CSV</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong id="pointCount">0</strong><span>Plotted points</span></div>
+        <div class="stat"><strong id="layerCount">0</strong><span>Scanned layers</span></div>
+        <div class="stat"><strong id="invalidCount">0</strong><span>Skipped readings</span></div>
+        <div class="stat"><strong id="heightSpan">—</strong><span>Height span (mm)</span></div>
+      </div>
+    </section>
+    <p class="footnote" style="margin-top:12px">The dots represent measured surface positions, not a photograph. This viewer does not automatically fill unseen surfaces or create a printable mesh.</p>
+  </div>
+  <div class="side">
+    <section class="panel">
+      <div class="section">
+        <h2>1 · Connect your Arduino</h2>
+        <p>Use Chrome or Edge on a desktop. Open this page over HTTPS (for example, GitHub Pages) or localhost, and connect the Arduino by USB. The viewer reads serial data at <strong>115200 baud</strong>.</p>
+        <div class="buttons"><button class="primary" id="connect">Connect USB serial</button><button id="disconnect" disabled>Disconnect</button></div>
+        <div class="buttons" style="margin-top:9px"><button id="startScan" disabled>Start scan (s)</button><button class="danger" id="stopScan" disabled>Stop (q)</button></div>
+        <p style="margin-top:9px;margin-bottom:0">The <kbd>s</kbd> command runs the scan programmed on your Arduino (15 layers in our December 7 sketch). <kbd>q</kbd> requests a stop. Only start when the carriage has room to move.</p>
+      </div>
+      <div class="section">
+        <h2>2 · Or load saved measurements</h2>
+        <p>Import the CSV lines printed by your current Arduino sketch. Live readings with layer <kbd>-1</kbd> are ignored for plotting.</p>
+        <div class="buttons"><label class="file-label" for="fileInput">Choose CSV / TXT file</label><input type="file" id="fileInput" accept=".csv,.txt,text/csv,text/plain"><button id="pasteToggle">Paste readings</button></div>
+        <div id="pasteArea" hidden style="margin-top:10px"><textarea id="pasteText" placeholder="layer,angle_deg,lift_steps,raw_adc,volts,distance_cm_est\n0,0,0,300,1.466,18.2"></textarea><div class="buttons" style="margin-top:8px"><button id="loadPaste">Plot pasted CSV</button></div></div>
+      </div>
+      <div class="section">
+        <h2>3 · Set your scanner dimensions</h2>
+        <p>The sensor measures distance <em>to the surface</em>, not to the turntable center. We subtract the measured distance from the sensor-to-axis distance to find the object's radius.</p>
+        <div class="form-grid">
+          <div class="field"><label for="sensorAxis">Sensor to turntable axis (cm)</label><input id="sensorAxis" type="number" min="10" max="150" step="0.1" value="30"><div class="hint">Measure from IR sensor to rotation center.</div></div>
+          <div class="field"><label for="heightPerStep">Vertical movement per step (mm)</label><input id="heightPerStep" type="number" min="0.0001" max="100" step="0.001" value="0.03125"><div class="hint">Must be calibrated to your belt/pulley.</div></div>
+        </div>
+        <div class="notice" id="warning">Example values only. Measure these on your actual scanner before interpreting the 3D shape.</div>
+      </div>
+      <div class="section">
+        <h2>4 · Display options</h2>
+        <div class="check-row"><label><input id="wireframe" type="checkbox" checked> Join neighboring dots</label><label><input id="grid" type="checkbox" checked> Show axes / grid</label></div>
+        <div class="range-row"><span>Dot size</span><input id="dotSize" type="range" min="1" max="7" value="3" step="1"><span id="dotSizeValue">3</span></div>
+      </div>
+      <div class="section">
+        <h2>Arduino messages</h2>
+        <div class="log" id="log" role="status">Ready. Load data or connect the Arduino.</div>
+        <p style="margin-top:8px;margin-bottom:0" id="latestReading">Latest Sharp sensor reading: —</p>
+      </div>
+    </section>
+    <p class="footnote">Input: <code>layer,angle_deg,lift_steps,raw_adc,volts,distance_cm_est</code>. Invalid distances (<code>-1</code>), malformed rows, and live-only rows are not drawn.</p>
+  </div>
+</main>
+<script>
+'use strict';
+(() => {
+const $ = id => document.getElementById(id);
+const canvas = $('plot'), ctx = canvas.getContext('2d');
+let readings = [], points = [], invalid = 0, demoMode = false;
+let yaw = -0.6, pitch = 0.45, zoom = 1, dragging = false, lastX=0, lastY=0;
+let framePending = false, serialPort = null, serialReader = null, runningReader = false, buffer = '', decoder = new TextDecoder(), serialRows=0;
+const encoder = new TextEncoder();
+let dpr=1, cw=600, ch=480;
+const CSV_HEADER = 'layer,angle_deg,lift_steps,raw_adc,volts,distance_cm_est';
+const maxRows = 100000;
+function log(message){ const el=$('log'); const now=new Date().toLocaleTimeString(); el.textContent=`[${now}] ${message}\n`+el.textContent.slice(0,2600); }
+function badge(message,variant=''){ $('connectionText').textContent=message; $('connectionBadge').className='pill '+variant; }
+function serialUI(){const on=!!serialPort; $('connect').disabled=on||!('serial' in navigator); $('disconnect').disabled=!on; $('startScan').disabled=!on; $('stopScan').disabled=!on;}
+function numberValue(id,fallback){const n=Number($(id).value);return Number.isFinite(n)&&n>0?n:fallback;}
+function recalc(){
+  points=[]; invalid=0;
+  const sensorR=numberValue('sensorAxis',30)*10, mmStep=numberValue('heightPerStep',.03125);
+  for(const r of readings){
+    if(!Number.isFinite(r.distance)||r.distance<10||r.distance>80){invalid++;continue;}
+    const radius=sensorR-r.distance*10;
+    if(!Number.isFinite(radius)||radius<=0){invalid++;continue;}
+    const a=r.angle*Math.PI/180;
+    points.push({x:radius*Math.cos(a),y:radius*Math.sin(a),z:r.liftSteps*mmStep,layer:r.layer,angle:r.angle,rad:radius});
+  }
+  updateStats();scheduleDraw();
+}
+function updateStats(){
+  $('pointCount').textContent=points.length.toLocaleString();
+  $('invalidCount').textContent=invalid.toLocaleString();
+  const layers=new Set(readings.map(r=>r.layer)); $('layerCount').textContent=layers.size.toLocaleString();
+  let lowZ=Infinity, highZ=-Infinity;for(const p of points){if(p.z<lowZ)lowZ=p.z;if(p.z>highZ)highZ=p.z;}const span=points.length?highZ-lowZ:null;
+  $('heightSpan').textContent=span===null?'—':span.toFixed(2);
+  const notice=$('warning');
+  if(demoMode){notice.className='notice good';notice.textContent='Demo data only: this vase is simulated, not a scan from your Arduino.';}
+  else if(points.length&&span<3){notice.className='notice';notice.textContent=`Your plotted scan covers only ${span.toFixed(2)} mm in height. The rings will nearly overlap. Calibrate the lift and increase physical spacing between layers to capture a taller object.`;}
+  else if(readings.length&&!points.length){notice.className='notice';notice.textContent='No valid points. Check that the sensor distance is 10–80 cm and smaller than the sensor-to-axis measurement.';}
+  else{notice.className='notice';notice.textContent='Calibration matters: measure the sensor-to-axis distance and actual vertical millimeters per motor step.';}
+  $('viewLabel').textContent=demoMode?'DEMO · simulated sample scan':'Measurements converted to XYZ coordinates';
+  $('overlay').innerHTML=points.length?`${demoMode?'DEMO POINTS · ':''}${points.length.toLocaleString()} visible measurements<br>Drag to rotate · Scroll to zoom`:'Drag to rotate · Scroll to zoom<br>Load CSV or connect your Arduino';
+}
+function appendCSV(line,update=true){
+  const t=line.trim(); if(!t)return false;
+  if(t.startsWith('#')) {if(update)log(t);return false;}
+  const fields=t.split(',').map(s=>s.trim());
+  if(fields.length!==6||fields[0].toLowerCase()==='layer')return false;
+  const nums=fields.map(Number);
+  if(nums.some(n=>!Number.isFinite(n)))return false;
+  const [layer,angle,liftSteps,raw,volts,distance]=nums;
+  if(layer<0){$('latestReading').textContent=`Latest Sharp sensor reading: ${distance>=0?distance.toFixed(2)+' cm':'out of range'} (${volts.toFixed(3)} V)`;return false;}
+  if(readings.length>=maxRows){if(readings.length===maxRows)log('Row limit reached (100,000). Export the scan and clear to continue.');return false;}
+  readings.push({layer,angle,liftSteps,raw,volts,distance});
+  $('latestReading').textContent=`Latest Sharp sensor reading: ${distance>=0?distance.toFixed(2)+' cm':'out of range'} · layer ${layer} · ${angle.toFixed(1)}°`;
+  if(update){serialRows++;if(serialRows%10===0)recalc();}
+  return true;
+}
+function clearScan(announce=true){readings=[];points=[];invalid=0;demoMode=false;serialRows=0;recalc();if(announce)log('Cleared plotted measurements.');}
+async function importText(text,name){clearScan(false);let added=0;for(const line of text.split(/\r?\n/)){if(appendCSV(line,false))added++;}recalc();log(`Imported ${added.toLocaleString()} measurement rows from ${name}.`);}
+function download(name,data,type){const blob=new Blob([data],{type});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+function exportCSV(){if(!readings.length){log('No scan data to export.');return;}const body=readings.map(r=>[r.layer,r.angle,r.liftSteps,r.raw,r.volts,r.distance].join(',')).join('\n');download('sharp_scanner_scan.csv',CSV_HEADER+'\n'+body+'\n','text/csv;charset=utf-8');}
+function savePNG(){if(!points.length){log('Load measurements before saving an image.');return;}canvas.toBlob(blob=>{if(!blob){log('Could not create PNG.');return;}const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='sharp_scanner_point_cloud.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);},'image/png');}
+function makeDemo(){clearScan(false);demoMode=true;const R=numberValue('sensorAxis',30)*10;for(let layer=0;layer<10;layer++){const z=layer/9;for(let i=0;i<100;i++){const a=i*3.6, theta=a*Math.PI/180;const radius=32+18*Math.sin(Math.PI*z)+7*Math.cos(3*theta)*Math.sin(Math.PI*z)+2.4*Math.sin(5*theta)*Math.sin(Math.PI*z);const dist=(R-radius)/10;readings.push({layer,angle:a,liftSteps:layer*400,raw:400,volts:2,distance:dist});}}recalc();log('Loaded a simulated sample shape. Use real Arduino CSV for your actual scan.');}
+function resize(){const rect=canvas.getBoundingClientRect();cw=rect.width||640;ch=rect.height||450;dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(cw*dpr);canvas.height=Math.round(ch*dpr);scheduleDraw();}
+function scheduleDraw(){if(framePending)return;framePending=true;requestAnimationFrame(()=>{framePending=false;draw();});}
+function draw(){
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cw,ch);const bg=ctx.createLinearGradient(0,0,0,ch);bg.addColorStop(0,'#101d31');bg.addColorStop(1,'#091323');ctx.fillStyle=bg;ctx.fillRect(0,0,cw,ch);
+ if(!points.length){ctx.textAlign='center';ctx.fillStyle='#8fa6c7';ctx.font='15px system-ui';ctx.fillText('No scan points yet',cw/2,ch/2-5);ctx.font='12px system-ui';ctx.fillText('Load a CSV or try Show demo scan',cw/2,ch/2+19);return;}
+ let minX=Infinity,minY=Infinity,minZ=Infinity,maxX=-Infinity,maxY=-Infinity,maxZ=-Infinity;
+ for(const p of points){minX=Math.min(minX,p.x);minY=Math.min(minY,p.y);minZ=Math.min(minZ,p.z);maxX=Math.max(maxX,p.x);maxY=Math.max(maxY,p.y);maxZ=Math.max(maxZ,p.z);}
+ const center={x:(minX+maxX)/2,y:(minY+maxY)/2,z:(minZ+maxZ)/2},range=Math.max(maxX-minX,maxY-minY,maxZ-minZ,1);const scale= Math.min(cw,ch)*0.72/(range*1.38)*zoom;
+ const sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
+ function project(p){const dx=p.x-center.x,dy=p.y-center.y,dz=p.z-center.z;const xx=cy*dx-sy*dy, yy=sy*dx+cy*dy;return {sx:cw/2+xx*scale,sy:ch/2-(sp*yy+cp*dz)*scale,depth:cp*yy-sp*dz};}
+ if($('grid').checked){
+  const radius=Math.max(maxX-minX,maxY-minY,30)*0.64; const z=minZ; ctx.strokeStyle='#29405c';ctx.lineWidth=1;
+  for(let i=-2;i<=2;i++){const q=radius*i/2;line([{x:q,y:-radius,z},{x:q,y:radius,z}],.45);line([{x:-radius,y:q,z},{x:radius,y:q,z}],.45);}
+  function axis(p1,p2,color,label){const a=project(p1),b=project(p2);ctx.strokeStyle=color;ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(a.sx,a.sy);ctx.lineTo(b.sx,b.sy);ctx.stroke();ctx.fillStyle=color;ctx.font='12px system-ui';ctx.fillText(label,b.sx+6,b.sy-6);}
+  axis({x:0,y:0,z},{x:radius,y:0,z},'#e98e9a','X');axis({x:0,y:0,z},{x:0,y:radius,z},'#6bd3b8','Y');axis({x:0,y:0,z},{x:0,y:0,z:z+Math.max(maxZ-minZ,30)},'#87bfff','Z');
+ }
+ function line(arr,opacity){const a=project(arr[0]),b=project(arr[1]);ctx.globalAlpha=opacity;ctx.beginPath();ctx.moveTo(a.sx,a.sy);ctx.lineTo(b.sx,b.sy);ctx.stroke();ctx.globalAlpha=1;}
+ let minLayer=Infinity,maxLayer=-Infinity;for(const p of points){if(p.layer<minLayer)minLayer=p.layer;if(p.layer>maxLayer)maxLayer=p.layer;}
+ function color(l,alpha=1){const t=(l-minLayer)/Math.max(1,maxLayer-minLayer);return `hsla(${199+77*t},88%,${70+5*t}%,${alpha})`;}
+ if($('wireframe').checked){
+  let byLayer=new Map();for(const p of points){if(!byLayer.has(p.layer))byLayer.set(p.layer,[]);byLayer.get(p.layer).push(p);}
+  const sortedLayers=[...byLayer.keys()].sort((a,b)=>a-b);const maxRadialGap=35;
+  ctx.lineWidth=.85;
+  for(const layer of sortedLayers){const a=byLayer.get(layer).sort((x,y)=>x.angle-y.angle);ctx.strokeStyle=color(layer,.36);
+   for(let i=1;i<a.length;i++){if(a[i].angle-a[i-1].angle<8&&Math.abs(a[i].rad-a[i-1].rad)<maxRadialGap)line([a[i-1],a[i]],.43);}
+   if(a.length>=3 && a[0].angle+360-a[a.length-1].angle<8 && Math.abs(a[0].rad-a[a.length-1].rad)<maxRadialGap)line([a[a.length-1],a[0]],.43);
+  }
+  for(let li=1;li<sortedLayers.length;li++){let previous=byLayer.get(sortedLayers[li-1]);let current=byLayer.get(sortedLayers[li]);if(!previous.length||!current.length)continue;const bins=new Map();for(const p of previous)bins.set(Math.round((p.angle%360+360)%360/3.6),p);ctx.strokeStyle='#638eb6';for(const p of current){const other=bins.get(Math.round((p.angle%360+360)%360/3.6));if(other&&Math.abs(p.rad-other.rad)<maxRadialGap)line([other,p],.25);}}
+ }
+ const plotted=points.map(p=>({p,...project(p)})).sort((a,b)=>b.depth-a.depth);const radius=Number($('dotSize').value)||3;
+ for(const r of plotted){ctx.fillStyle=color(r.p.layer,.92);ctx.beginPath();ctx.arc(r.sx,r.sy,radius,0,Math.PI*2);ctx.fill();}
+ if(demoMode && cw>540){ctx.font='bold 13px system-ui';ctx.textAlign='right';ctx.fillStyle='#f4cb79';ctx.fillText('SIMULATED VASE',cw-19,28);ctx.textAlign='left';}
+}
+canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(!dragging)return;yaw+=(e.clientX-lastX)*.008;pitch=Math.max(-1.45,Math.min(1.45,pitch+(e.clientY-lastY)*.008));lastX=e.clientX;lastY=e.clientY;scheduleDraw();});
+canvas.addEventListener('pointerup',()=>dragging=false);canvas.addEventListener('pointercancel',()=>dragging=false);
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.2,Math.min(8,zoom*Math.exp(-e.deltaY*.001)));scheduleDraw();},{passive:false});
+$('resetView').onclick=()=>{yaw=-.6;pitch=.45;zoom=1;scheduleDraw();};
+$('dotSize').oninput=()=>{$('dotSizeValue').textContent=$('dotSize').value;scheduleDraw();};
+$('grid').onchange=scheduleDraw;$('wireframe').onchange=scheduleDraw;
+$('sensorAxis').addEventListener('input',recalc);$('heightPerStep').addEventListener('input',recalc);
+$('demo').onclick=makeDemo;$('clear').onclick=()=>clearScan();$('exportCsv').onclick=exportCSV;$('saveImage').onclick=savePNG;
+$('fileInput').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{await importText(await file.text(),file.name);}catch(err){log('Could not read file: '+err.message);}e.target.value='';};
+$('pasteToggle').onclick=()=>{$('pasteArea').hidden=!$('pasteArea').hidden;};
+$('loadPaste').onclick=()=>importText($('pasteText').value,'pasted CSV');
+async function sendCommand(command){if(!serialPort||!serialPort.writable){log('Connect the Arduino first.');return;}try{const writer=serialPort.writable.getWriter();try{await writer.write(encoder.encode(command+'\n'));}finally{writer.releaseLock();}log('Sent Arduino command: '+command);}catch(err){log('Command failed: '+err.message);}}
+async function connect(){if(!('serial' in navigator)){log('Web Serial unavailable. Use Chrome/Edge over HTTPS or localhost, or import CSV.');return;}
+ try{const port=await navigator.serial.requestPort();await port.open({baudRate:115200});serialPort=port;runningReader=true;buffer='';decoder=new TextDecoder();badge('Arduino connected','connected');serialUI();log('Arduino connected at 115200 baud. Use Start scan to send s.');readSerial(port);}catch(err){log('Connection not completed: '+err.message);}}
+function handleSerialLine(line){line=line.trim();if(!line)return;if(line[0]==='#'){log(line);return;}if(line.startsWith('layer,angle_deg'))return;if(demoMode){clearScan(false);log('Real Arduino readings received; removed demonstration points.');}appendCSV(line,true);}
+async function readSerial(port){let reader=null;try{reader=port.readable.getReader();serialReader=reader;while(runningReader){const {value,done}=await reader.read();if(done)break;if(value){buffer+=decoder.decode(value,{stream:true});let end=buffer.indexOf('\n');while(end>=0){const line=buffer.slice(0,end);buffer=buffer.slice(end+1);handleSerialLine(line);end=buffer.indexOf('\n');}if(buffer.length>25000){buffer='';log('Discarded unusually long serial line.');}}}}
+ catch(err){if(runningReader)log('USB connection error: '+err.message);}finally{runningReader=false;if(reader){try{reader.releaseLock();}catch(e){}}serialReader=null;recalc();if(serialPort===port){try{await port.close();}catch(e){}serialPort=null;badge('Not connected');serialUI();log('Serial connection closed.');}}}
+async function disconnect(){if(!serialPort)return;runningReader=false;try{if(serialReader)await serialReader.cancel();}catch(err){log('Disconnect warning: '+err.message);}}
+$('connect').onclick=connect;$('disconnect').onclick=disconnect;
+$('startScan').onclick=async()=>{if(!serialPort)return;clearScan(false);badge('Scanning · receiving data','connected');await sendCommand('s');};
+$('stopScan').onclick=()=>sendCommand('q');
+if(!('serial' in navigator)){log('Web Serial unsupported here; CSV import works in any modern browser.');}
+const preview=location.hash==='#preview';
+if(preview)document.body.classList.add('preview');
+serialUI();updateStats();const ro=new ResizeObserver(resize);ro.observe($('canvasWrap'));resize();
+if(preview || location.hash==='#demo')makeDemo();
+if(preview){
+  $('viewLabel').textContent='Simulated vase · 10 layers';
+  $('overlay').textContent='1,000 points · Drag to rotate';
+}
+})();
+</script>
+</body>
+</html>
