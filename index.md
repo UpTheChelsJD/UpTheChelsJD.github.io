@@ -50,3 +50,11 @@ After having a very thorough understanding of stepper motors, my teammates Sean 
 
 [**View Project →**](projects/3D-scanner/)
 
+---
+
+### Thoughts on Tech-related Magazine
+
+As a chill break from the scanner, our teacher encouraged us to read about tech-related projects across the globe. Inside National Geographic's *The Fight for the Wild: Africa*, there is a short story about *Building NASA's Moon Rover of the Future* that got my attention. Here are my thoughts after reading it.
+
+[**View Project →**](projects/National-Geographic/)
+
