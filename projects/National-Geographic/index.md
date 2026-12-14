@@ -18,6 +18,15 @@ However, **not everything is smooth for the teams**. NASA has given them only so
 
 The below are some images and videos from the official Nat Geo website that show the power of modern technology. Picture 1 is a Lunar Terrain Vehicle in the 1970s, and just look at picture 2 and 3 to see what the newest LTVs are like. The attached video shows how the three companies' prototypes look and how they respond to the bumpy moon surface.
 
+![](../../images/81.png)
+![](../../images/82.png)
+![](../../images/83.png)
+
+
+<video style="width:100%; max-width:700px;" controls>
+  <source src="../../videos/8A.mp4" type="video/mp4">
+</video>
+
 
 
 ## What I was Inspired and How It Hit Me
